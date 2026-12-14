@@ -8,7 +8,7 @@ Every skill in this repo is modular and tool-agnostic. Use it in Cursor, Claude 
 
 | Skill | Use it when |
 |---|---|
-| [`/megaplan`](./skills/megaplan/SKILL.md) | You are starting a new project, rewriting a subsystem, or planning a multi-phase change that benefits from a dependency graph, parallel worker waves, verification gates, and bloat tripwires. |
+| [`/megaplan`](./skills/megaplan/SKILL.md) | You are starting a new project, rewriting a subsystem, or planning a large change that benefits from a dependency graph, parallel worker waves, verification gates, and bloat tripwires. |
 
 ## Install
 
