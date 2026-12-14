@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "col-stack",
+  "version": "0.1.0",
+  "description": "Modular skills for planning and executing large, dependency-driven, multi-agent engineering work with any coding agent.",
+  "author": {
+    "name": "Colin Levine"
+  },
+  "license": "MIT",
+  "keywords": [
+    "col-stack",
+    "megaplan",
+    "planning",
+    "dependency-graph",
+    "multi-agent",
+    "workflow",
+    "architecture"
+  ],
+  "skills": "./skills/"
+}
