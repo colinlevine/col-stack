@@ -24,6 +24,12 @@ Install a single skill:
 npx skills add colinlevine/col-stack --skill megaplan
 ```
 
+Update installed skills:
+
+```bash
+npx skills update
+```
+
 You can also copy or symlink `skills/<name>/` into your agent's skills directory, or load this repository in any tool that reads `plugin.json`.
 
 ## Usage

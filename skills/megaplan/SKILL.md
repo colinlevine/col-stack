@@ -124,7 +124,7 @@ Audit the written plan file or files before replying. Fix every defect you find.
 
 ## Reply
 
-Open by stating clearly that this reply is a high-level overview (not the full plan) and link directly to the full plan file or files (`Full plan: <path>`). Do not paste the raw Mermaid graph inline.
+Open by stating clearly that this reply is a high-level overview (not the full plan) and link directly to the full plan file or files (`Full plan: <path>`). When running inside WSL (`WSL_DISTRO_NAME` is set), format `file://` links as `file://wsl.localhost/<WSL_DISTRO_NAME>/<abs-path>` instead of `file:///<abs-path>` so they open on Windows regardless of editor. Do not paste the raw Mermaid graph inline.
 
 Mirror the real plan specifics so the user can review and approve without guessing:
 
