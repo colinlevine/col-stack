@@ -9,6 +9,7 @@ Every skill in this repo is modular and tool-agnostic. Use it in Cursor, Claude 
 | Skill | Description |
 |---|---|
 | [`/megaplan`](./skills/megaplan/SKILL.md) | Turn a known goal or spec into a detailed, dependency-driven engineering plan for parallel coding agents. |
+| [`/ideaguy`](./skills/ideaguy/SKILL.md) | Validate a rough idea through guided questions and deep research, producing a cited report and high-level spec. |
 
 ## Install
 
@@ -34,10 +35,14 @@ You can also copy or symlink `skills/<name>/` into your agent's skills directory
 
 ## Usage
 
-Invoke `/megaplan` at the start of a task:
+Invoke a skill at the start of a task:
 
 ```text
 /megaplan plan the migration of src/parser/ to the new typed engine. keep the public API unchanged and verify parity against the existing test suite.
+```
+
+```text
+/ideaguy I want to build a dedicated, repairable music player in the spirit of the iPod Classic. Help me test whether it is viable and spec v1.
 ```
 
 ## License
