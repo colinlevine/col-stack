@@ -47,6 +47,11 @@ Use this multi-file template only when a plan crosses the split threshold (3+ ph
      3. If small drift or dead code turns up, remove it in one dedicated cleanup commit and re-verify.
      4. If a structural bloat tripwire fires across modules, insert a `Phase <N>.5` cleanup phase before moving on.
      5. Prefer checkpoint commits over git tags unless the repo explicitly uses milestone tags.
+7. **End-of-plan wrap-up (ask the user once all phases finish)**
+   - Once the final phase and bloat audit complete, recommend the best fit based on what shipped and ask the user to choose (skip asking if this plan is already committed in the repo, and stamp `Status: Complete (<SHA>)` at the top instead):
+     - **Delete** (one-off or routine multi-step work): remove the local `.megaplan/<slug>/` folder once merged.
+     - **Distill** (big structural rewrites): drop execution mechanics (waves, kickoff blocks, status tables, transient line counts), extract only durable 6-month context (architecture rationale, hard invariants, deferred or untested gaps, carry-forward rules) into a concise committed doc (such as `docs/adr/` or `docs/architecture.md`) plus any lints or checks, then delete `.megaplan/<slug>/`.
+     - **Archive** (when full plan history is wanted): move `.megaplan/<slug>/` to `.megaplan/archive/YYYY-MM-<slug>/` so active `.megaplan/` stays clean for future agents.
 
 ---
 

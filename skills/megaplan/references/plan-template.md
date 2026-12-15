@@ -131,3 +131,7 @@ List every file or feature in scope that is intentionally skipped, disabled, or 
 - [ ] If the work used temporary migration toggles or replaced legacy files, remove them in a dedicated cleanup commit and run a clean rebuild and full verification (`<exact verify command>`).
 - [ ] If small clutter or dead code turned up, remove it in one dedicated cleanup commit and re-verify.
 - [ ] If a structural bloat tripwire fired across modules, run a dedicated cleanup pass using `cleanup-phase-template.md` and promote any lasting repo-wide rule into a lint, check, or project doc.
+- [ ] **Plan wrap-up (ask the user before deleting or adding committed docs).** Recommend the best fit based on what shipped and ask the user to choose one ending (skip asking if this plan is already committed in the repo, and stamp `Status: Complete (<SHA>)` at the top instead):
+  - **Delete** (one-off features and routine changes): remove this local `.megaplan/` file once merged so PRs and git commits remain the record.
+  - **Distill** (big structural rewrites): drop execution mechanics (waves, kickoff blocks, status tables, transient line counts), extract only durable 6-month context (architecture rationale, hard invariants, deferred or untested gaps, carry-forward rules) into a short committed doc (such as `docs/adr/` or `docs/architecture.md`) plus any lints or checks, then delete this working plan.
+  - **Archive** (when full plan history is wanted): move this file to `.megaplan/archive/YYYY-MM-<slug>.md` so active `.megaplan/` stays clean for future agents.

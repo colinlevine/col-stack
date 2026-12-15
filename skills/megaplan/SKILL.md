@@ -23,7 +23,7 @@ Open a todo list with one entry per step below before doing any work. If your ag
 Detect the workspace mode before planning:
 
 - **New project.** The directory is empty or has no application code yet. Read any spec, brief, or design doc already in the directory first. Settle the core data types, external boundaries, toolchain versions, and package or module layout before drawing waves. If an architectural question can be answered by a small experiment, place that experiment in Layer 0 instead of guessing across downstream layers.
-- **Existing codebase.** Inspect the real repository before planning. Read existing documentation, architecture notes, plan files (including any in `.megaplan/`), and build or test configs to assess current infrastructure and where the project stands. Inherit existing standards, protected paths, and verification commands that still apply, and determine whether the task starts a new effort, extends an in-progress plan, or runs a bloat audit. Inventory every file in scope from disk, build files, and real import or dependency edges. Do not guess structure from memory. Count files and lines per area, and classify each file into active work, dead code or stubs to delete, or deferred items (disabled flags, environment-blocked code, optional integrations).
+- **Existing codebase.** Inspect the real repository before planning. Read existing documentation, architecture notes, plan files (including active files in `.megaplan/`, ignoring `.megaplan/archive/` unless the user asks for historical context), and build or test configs to assess current infrastructure and where the project stands. Inherit existing standards, protected paths, and verification commands that still apply, and determine whether the task starts a new effort, extends an in-progress plan, or runs a bloat audit. Inventory every file in scope from disk, build files, and real import or dependency edges. Do not guess structure from memory. Count files and lines per area, and classify each file into active work, dead code or stubs to delete, or deferred items (disabled flags, environment-blocked code, optional integrations).
 
 If MCP servers or documentation tools are available (such as Mintlify or similar doc sources), check them first for current framework, API, or internal platform docs. When those do not cover a library, version, breaking change, or unfamiliar domain pattern, use web search (when available) to verify official documentation before locking in architecture, toolchains, or dependencies.
 
@@ -88,6 +88,16 @@ Run the bloat audit once at the end of the plan, or at the end of each major pha
    - **Structural bloat across modules.** Insert a dedicated cleanup phase (`Phase <N>.5`) using [`references/cleanup-phase-template.md`](references/cleanup-phase-template.md). Measure baseline root causes, automate or fix the root pattern in Layer 0, clean up across parallel waves, and write **carry-forward standards** back into the master plan so later phases never recreate the bloat.
 
 Prefer clean checkpoint commits over git tags so multi-branch and squash-merge workflows stay tidy. Add git tags only if the user explicitly wants milestone tags.
+
+### Plan wrap-up (end of implementation)
+
+Do not ask upfront what should happen to the plan file after the work lands. Include a wrap-up step at the end of the plan's final checkpoint checklist so the executing agent handles it once implementation and the bloat audit are complete.
+
+Because deleting an untracked local plan is irreversible and adding a committed doc changes the repository, the executing agent must pause at the final checkpoint, recommend the best fit based on what shipped, and let the user pick one of three endings:
+
+1. **Delete (best for one-off features and routine changes).** Once merged, delete the local plan file in `.megaplan/`. Let the PR description and git commit history hold the record with zero stale files left behind.
+2. **Distill into a short architecture doc or ADR (best for big structural rewrites).** Drop all execution mechanics (waves, worker kickoff blocks, module status tables, and transient line counts). Keep only durable 6-month context (why this architecture won, hard invariants, deferred or untested gaps, and carry-forward rules) as a concise committed doc (such as `docs/adr/001-<slug>.md` or `docs/architecture.md`) plus any lints or checks, then delete the working plan in `.megaplan/`.
+3. **Archive (when a full historical record is wanted).** For local history, move the finished plan to `.megaplan/archive/YYYY-MM-<slug>.md` so active `.megaplan/` stays clean for future agents. For a committed plan already tracked in the repo, skip asking and stamp `Status: Complete (<final SHA>)` at the top so future agents immediately recognize it as historical.
 
 ## 4. Write the plan files
 
