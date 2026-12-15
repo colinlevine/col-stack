@@ -1,6 +1,6 @@
 ---
 name: megaplan
-description: "Build a dependency-driven, multi-agent execution plan for a new project, rewrite, migration, or large change. Maps dependency graphs, parallel worker waves, strict shared-file ownership, verification gates, upfront bloat tripwires, and final cleanup checks. Use for /megaplan or when planning complex or multi-agent work."
+description: "Build a graph-driven, multi-agent execution plan for a new project, rewrite, migration, or large change. Maps dependency graphs, parallel worker waves, strict shared-file ownership, verification gates, upfront bloat tripwires, and final cleanup checks. Use for /megaplan or when planning complex or multi-agent work."
 disable-model-invocation: true
 ---
 
