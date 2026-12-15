@@ -46,6 +46,7 @@ Enforce strict shared-file ownership in every wave:
 
 - **Workers** edit only their assigned module directory, its unit tests, and its local boundary file. Workers never edit shared build configs, workspace manifests, toggle registries, entrypoint exports, or plan docs.
 - **The coordinator** owns every shared file. Even when multiple workers finish in parallel, the coordinator wires, verifies, commits **one module at a time**, and updates the plan tracker (on disk in `.megaplan/` when local, or in the same commit when the plan is committed).
+- **Keep plan notation out of git commits.** Write commit messages describing the real subsystem and change (for example, `feat(roads): add junction pads and bridge deck smoothing`), never internal plan IDs, phase numbers, layer labels, wave tags, or the word `Checkpoint` (no `Phase 2`, `W2`, `L0`, `P1.2`, or `v2.1-1.3`). Git history outlives the plan file.
 
 ## 3. Set verification, invariants, and bloat tripwires
 
@@ -80,14 +81,14 @@ Do not run a bloat audit or cleanup pass on every module commit. Per-module comm
 
 Run the bloat audit once at the end of the plan, or at the end of each major phase on a large multi-phase project. End the active dependency graph with one checkpoint and audit node:
 
-1. Land a clean checkpoint commit once all modules pass full verification, and record its SHA in the plan tracker for easy bisecting.
+1. Once all modules pass full verification, record the latest verified commit SHA in the plan tracker for easy bisecting (do not create a commit titled `Phase N Checkpoint` or prefix commits with plan IDs).
 2. Run the upfront bloat audit commands and any repeatable measurement check. If the work used temporary migration toggles or replaced legacy files side by side, remove them in a dedicated cleanup commit and run a clean rebuild and verification.
 3. Act on what the audit finds:
    - **Clean.** Record the passing audit and finish, or move to the next phase.
    - **Small drift.** Remove unused helpers, stale flags, or local duplication in one dedicated cleanup commit, then re-verify.
    - **Structural bloat across modules.** Insert a dedicated cleanup phase (`Phase <N>.5`) using [`references/cleanup-phase-template.md`](references/cleanup-phase-template.md). Measure baseline root causes, automate or fix the root pattern in Layer 0, clean up across parallel waves, and write **carry-forward standards** back into the master plan so later phases never recreate the bloat.
 
-Prefer clean checkpoint commits over git tags so multi-branch and squash-merge workflows stay tidy. Add git tags only if the user explicitly wants milestone tags.
+Prefer recording verified commit SHAs in the plan tracker over creating git tags so multi-branch and squash-merge workflows stay tidy. Add git tags only if the user explicitly wants milestone tags.
 
 ### Plan wrap-up (end of implementation)
 

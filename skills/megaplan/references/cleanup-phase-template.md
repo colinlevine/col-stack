@@ -40,7 +40,7 @@ flowchart TD
     P<N>5_0 --> P<N>5_2["P<N>.5.2 Clean up <subsystem-b> (<baseline> -> <target>)"]
 
     %% Final layer: Dead-code pruning, full verify, measurements
-    P<N>5_1 --> P<N>5_DONE["P<N>.5.3 Prune dead code, full verify, measurements, checkpoint commit"]
+    P<N>5_1 --> P<N>5_DONE["P<N>.5.3 Prune dead code, full verify, measurements, record verified SHA"]
     P<N>5_2 --> P<N>5_DONE
 ```
 
@@ -67,13 +67,13 @@ Automate away duplicated contracts and boilerplate first (such as schema or type
 
 | # | Checkpoint | Scope and deliverables | Depends on | Wave | Status |
 |---|---|---|---|---|---|
-| `P<N>.5.3` | `prune-verify-and-measure` | `<prune dead files and unused dependencies, run full verify, run before-and-after measurements, update forensics table, land checkpoint commit>` | `P<N>.5.1`, `P<N>.5.2` | Solo | **Pending** |
+| `P<N>.5.3` | `prune-verify-and-measure` | `<prune dead files and unused dependencies, run full verify, run before-and-after measurements, update forensics table, record final SHA>` | `P<N>.5.1`, `P<N>.5.2` | Solo | **Pending** |
 
 ---
 
 ## Carry-forward standards locked in for Phase <N+1>
 
-Copy these rules into `PLAN.md` once the final cleanup checkpoint commit lands so future phases never reintroduce the bloat:
+Copy these rules into `PLAN.md` once the final cleanup commit lands so future phases never reintroduce the bloat:
 
 1. `<Structural rule 1, e.g., every shared schema or contract comes from one source with a CI drift check>`
 2. `<Structural rule 2, e.g., new features avoid extra translation layers and keep one clear owner for shared state>`

@@ -22,8 +22,8 @@ flowchart TD
     P<N>_1 --> P<N>_3["P<N>.3 <module-c> (<scope summary>)"]
     P<N>_2 --> P<N>_3
 
-    %% Convergence: Checkpoint Commit and Bloat Audit
-    P<N>_3 --> P<N>_DONE["Phase <N> Checkpoint and Bloat Audit (checkpoint commit, audit tripwires, cleanup if needed)"]
+    %% Convergence: Verified Milestone and Bloat Audit
+    P<N>_3 --> P<N>_DONE["Phase <N> Audit (record verified SHA, audit tripwires, cleanup if needed)"]
 ```
 
 ---
@@ -65,6 +65,7 @@ Name any large module above that should land in multiple incremental, independen
   - `<entrypoint registry>`
   - `<plan files (PLAN.md, phase<N>-<slug>.md)>`
 - **Worker-owned paths.** Only the assigned module directory, its unit tests, and its single local boundary file.
+- **Commit messages.** Describe the actual subsystem and change, never plan IDs, phase numbers, layer labels, wave tags, or `Checkpoint`.
 
 ### Worker kickoff block
 
@@ -98,7 +99,7 @@ Record phase-specific boundary rules, determinism requirements (such as fixed se
 ## Checkpoint and bloat audit checklist
 
 - [ ] All modules in this phase are wired, verified, and marked **Done**.
-- [ ] Land a clean checkpoint commit and record its SHA in `PLAN.md`.
+- [ ] Record the latest verified commit SHA in `PLAN.md` (keep plan IDs and `Checkpoint` labels out of commit messages).
 - [ ] Run every bloat audit command from `PLAN.md` and compare against tripwires (plus the repeatable measurement check if used).
 - [ ] If this phase used temporary migration toggles or replaced legacy files, remove them in a dedicated cleanup commit and run a clean rebuild and full verification (`<exact verify command>`).
 - [ ] If small clutter or dead code turned up, remove it in one dedicated cleanup commit and re-verify.

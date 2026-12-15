@@ -38,15 +38,16 @@ Use this multi-file template only when a plan crosses the split threshold (3+ ph
    - **Layer 1 and above.** Run up to as many concurrent workers as the current wave has independent, file-disjoint modules (set a numeric cap here only if host CPU, RAM, build cache contention, or rate limits require throttling). Workers edit only their assigned module directory, tests, and local boundary file.
    - **Coordinator-only shared files.** List the exact shared files (root build configs, workspace manifests, toggle registries if used, entrypoint exports, and plan files).
    - **Wire and verify one module at a time.** Integrate one finished module, run unit tests with warnings as errors, run the verification script, commit on the working branch, and update the phase doc and master plan (on disk in `.megaplan/` when local, or in the same commit when committed). Do not run bloat audits on individual module commits.
+   - **Commit messages.** Describe the actual subsystem and change (such as `feat(parser): add streaming lexer`), never plan-internal IDs, phase numbers, layer labels, wave tags, or `Checkpoint` (no `Phase 2`, `W2`, `L0`, or `P1.2`). Git history outlives the plan file.
 5. **Repeatable measurement check (omit if performance and size are not constraints)**
    - Name the single measurement script, fixed named profiles, and output file (`BENCHMARKS.md`) used at plan or phase checkpoints.
 6. **Checkpoint and bloat cleanup (end of plan or major phase)**
    - Once all modules in the plan (or major phase) pass full verification:
-     1. Land a clean checkpoint commit and record its SHA in the roadmap table.
+     1. Record the latest verified commit SHA in the roadmap table (keep plan IDs and `Checkpoint` labels out of commit messages).
      2. Run the bloat audit commands below and any measurement check. If this phase used temporary migration toggles or replaced legacy files, remove them in a dedicated cleanup commit and run a clean rebuild and full verification.
      3. If small drift or dead code turns up, remove it in one dedicated cleanup commit and re-verify.
      4. If a structural bloat tripwire fires across modules, insert a `Phase <N>.5` cleanup phase before moving on.
-     5. Prefer checkpoint commits over git tags unless the repo explicitly uses milestone tags.
+     5. Prefer recording verified commit SHAs in the roadmap table over creating git tags unless the repo explicitly uses milestone tags.
 7. **End-of-plan wrap-up (ask the user once all phases finish)**
    - Once the final phase and bloat audit complete, recommend the best fit based on what shipped and ask the user to choose (skip asking if this plan is already committed in the repo, and stamp `Status: Complete (<SHA>)` at the top instead):
      - **Delete** (one-off or routine multi-step work): remove the local `.megaplan/<slug>/` folder once merged.

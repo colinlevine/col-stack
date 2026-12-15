@@ -23,7 +23,8 @@ One sentence stating what this plan delivers, whether it targets a new directory
    - **Layer 0.** Coordinator runs solo (zero workers) to pin versions, set up the verification script and baseline or test runner, and land one tiny end-to-end smoke check.
    - **Layer 1 and above.** Run up to as many concurrent workers as the current wave has independent, file-disjoint modules (add a numeric cap only if host CPU, RAM, build contention, or rate limits require throttling).
    - **Wire one module at a time.** Integrate one finished module, run the verification command, commit on the working branch, and update this plan's status tracker (on disk if local in `.megaplan/`, or in the same commit if committed). Do not run bloat audits on individual module commits.
-5. **End-of-plan checkpoint and bloat cleanup.** After all modules pass verification, land a clean checkpoint commit, run the bloat audit commands below, clean up small drift in one dedicated cleanup commit, or launch a structured cleanup pass if a structural tripwire fires.
+   - **Commit messages.** Describe the actual subsystem and change (such as `feat(parser): add streaming lexer`), never plan-internal IDs, phase numbers, layer labels, wave tags, or `Checkpoint` (no `Phase 1`, `W2`, `L0`, `1.2`, or `P1.1`). Git history outlives this plan file.
+5. **End-of-plan checkpoint and bloat cleanup.** After all modules pass verification, record the verified commit SHA, run the bloat audit commands below, clean up small drift in one dedicated cleanup commit, or launch a structured cleanup pass if a structural tripwire fires.
 
 ---
 
@@ -56,8 +57,8 @@ flowchart TD
     M1 --> M3["2.1 <module-c> (<scope summary>)"]
     M2 --> M3
 
-    %% Convergence: Checkpoint Commit and Bloat Audit
-    M3 --> DONE["Checkpoint and Bloat Audit (checkpoint commit, audit tripwires, cleanup if needed)"]
+    %% Convergence: Verified Milestone and Bloat Audit
+    M3 --> DONE["Audit and Wrap-Up (record verified SHA, audit tripwires, cleanup if needed)"]
 ```
 
 ---
@@ -126,7 +127,7 @@ List every file or feature in scope that is intentionally skipped, disabled, or 
 ## Checkpoint and bloat audit checklist
 
 - [ ] All modules are wired, verified, and marked **Done**.
-- [ ] Land a clean checkpoint commit and record its SHA here (`<SHA>`).
+- [ ] Record the latest verified commit SHA here (`<SHA>`). Keep plan IDs and `Checkpoint` labels out of commit messages.
 - [ ] Run every bloat audit command above and compare against tripwires (plus the repeatable measurement check if used).
 - [ ] If the work used temporary migration toggles or replaced legacy files, remove them in a dedicated cleanup commit and run a clean rebuild and full verification (`<exact verify command>`).
 - [ ] If small clutter or dead code turned up, remove it in one dedicated cleanup commit and re-verify.
