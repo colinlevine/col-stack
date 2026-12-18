@@ -9,6 +9,7 @@ Every skill in this repo is modular and tool-agnostic. Use it in Cursor, Claude 
 | Skill | Description |
 |---|---|
 | [`/megaplan`](./skills/megaplan/SKILL.md) | Turn a known goal or spec into a detailed, graph-driven engineering plan for parallel coding agents. |
+| [`/dagmax`](./skills/dagmax/SKILL.md) | Extend `/megaplan` to schedule maximum parallel worker fan-out over the dependency graph with zero file overlap. |
 | [`/ideaguy`](./skills/ideaguy/SKILL.md) | Validate a rough idea through guided questions and deep research, producing a cited report and high-level spec. |
 
 ## Install
